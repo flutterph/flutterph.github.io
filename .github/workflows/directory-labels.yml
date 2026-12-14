@@ -1,0 +1,75 @@
+name: Directory labels
+
+# Fork submissions need a base-repo token to label PRs. Never check out or run PR code here.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [main]
+
+permissions:
+  pull-requests: read
+  issues: write
+
+concurrency:
+  group: directory-labels-${{ github.event.pull_request.number }}
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Label one-file directory submissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          issue="$repo/issues/$PR"
+          current=$(gh api "$issue/labels?per_page=100" --jq '.[].name')
+          files=$(gh api "$repo/pulls/$PR/files?per_page=2")
+          wanted=()
+          if [[ $(jq length <<<"$files") == 1 ]]; then
+            path=$(jq -r '.[0].filename' <<<"$files")
+            status=$(jq -r '.[0].status' <<<"$files")
+            if [[ "$path" =~ ^content/directory/(apps|packages|people|learn)/[a-z0-9][a-z0-9_-]*\.json$ ]]; then
+              case "${BASH_REMATCH[1]}" in
+                apps) kind=app ;;
+                packages) kind=package ;;
+                people) kind=creator ;;
+                learn) kind=resource ;;
+              esac
+              case "$status" in
+                added) change=add ;;
+                modified) change=update ;;
+                removed) change=remove ;;
+                *) change="" ;;
+              esac
+              if [[ -n "$change" ]]; then
+                wanted=(directory "directory:$kind" "directory:$change")
+              fi
+            fi
+          fi
+
+          # Leave unrelated labels alone, including ones set manually by reviewers.
+          for label in directory directory:{app,package,creator,resource,add,update,remove}; do
+            if grep -Fxq "$label" <<<"$current" && ! printf '%s\n' "${wanted[@]}" | grep -Fxq "$label"; then
+              gh api --silent -X DELETE "$issue/labels/$label"
+            fi
+          done
+          if (( ${#wanted[@]} == 0 )); then exit 0; fi
+          for label in "${wanted[@]}"; do
+            case "$label" in
+              directory) color=0052D9 ;;
+              directory:add) color=168456 ;;
+              directory:update) color=F1C40F ;;
+              directory:remove) color=C23934 ;;
+              *) color=B9DCFF ;;
+            esac
+            if ! gh api --silent "$repo/labels/$label" 2>/dev/null; then
+              gh api --silent -X POST "$repo/labels" -f name="$label" -f color="$color" ||
+                gh api --silent "$repo/labels/$label"
+            fi
+          done
+          gh api --silent -X POST "$issue/labels" -f "labels[]=${wanted[0]}" -f "labels[]=${wanted[1]}" -f "labels[]=${wanted[2]}"

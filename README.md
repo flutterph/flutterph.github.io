@@ -70,6 +70,12 @@ Links to flutter.ph show this preview on Facebook, X, LinkedIn and chat apps. It
 
 ![Share card](public/og.jpg)
 
+## Directory
+
+Add one JSON file under [content/directory](content/directory) and open a pull request. Include public proof of your Flutter or Dart contribution. Organizers review the PR on GitHub.
+
+[PR template](.github/PULL_REQUEST_TEMPLATE/directory.md) · [Title and labels](docs/directory.md#pr-title-and-labels) · [File format](docs/directory.md#file-format) · [Preview & generate JSON](https://flutter.ph/made/submit) · [Review and publish](docs/directory.md#review-and-publish)
+
 ## Deploy
 
 Pushes to `main` build and publish to GitHub Pages through `.github/workflows/deploy.yml`, which also runs daily at midnight Manila time. One-time setup by a maintainer: **Settings > Pages > Source = GitHub Actions**, and the custom domain `flutter.ph`.

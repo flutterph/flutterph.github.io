@@ -8,3 +8,6 @@ playwright-report
 .lighthouseci
 public
 LICENSE
+
+.local
+content/directory/**/*.json

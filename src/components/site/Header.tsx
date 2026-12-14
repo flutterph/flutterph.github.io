@@ -38,7 +38,7 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
-          <span className="hidden sm:block">
+          <span className="hidden sm:max-md:block lg:block">
             <PillLink href={site.joinUrl}>Join the community</PillLink>
           </span>
           <details className="group relative md:hidden">

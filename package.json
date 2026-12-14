@@ -11,7 +11,8 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next-image-export-optimizer",
+    "directory:check": "node scripts/check-directory.mjs",
+    "build": "pnpm directory:check && next build && next-image-export-optimizer",
     "build:preview": "SHOW_SAMPLE_CONTENT=true pnpm build",
     "start": "serve out --listen 3000 --no-clipboard",
     "content:build": "content-collections build",

@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "sample-transit",
+    "listing": {
+      "category": "apps",
+      "title": "Sample Transit",
+      "description": "Save bus stops and timetables offline.",
+      "source": "https://example.org/transit",
+      "credit": "Sample Builder",
+      "creator": "sample-builder",
+      "stores": [
+        {
+          "store": "Apple App Store",
+          "name": "",
+          "url": "https://apps.apple.com/app/sample-transit/id0000000000"
+        }
+      ],
+      "video": ""
+    }
+  },
+  {
+    "slug": "sample-builder",
+    "listing": {
+      "category": "people",
+      "title": "Sample Builder",
+      "description": "Flutter developer building community transit tools.",
+      "source": "https://example.org/builder",
+      "credit": "",
+      "creator": "",
+      "stores": [],
+      "video": ""
+    }
+  },
+  {
+    "slug": "sample-writer",
+    "listing": {
+      "category": "people",
+      "title": "Sample Writer",
+      "description": "Technical writer covering mobile development.",
+      "source": "https://example.org/writer",
+      "credit": "",
+      "creator": "",
+      "stores": [],
+      "video": ""
+    }
+  },
+  {
+    "slug": "sample_timetable",
+    "listing": {
+      "category": "packages",
+      "title": "sample_timetable",
+      "description": "Parse offline timetables and format stop lists.",
+      "source": "https://pub.dev/packages/sample_timetable",
+      "credit": "Sample Builder",
+      "creator": "sample-builder",
+      "stores": [],
+      "video": ""
+    }
+  },
+  {
+    "slug": "offline-guide",
+    "listing": {
+      "category": "learn",
+      "title": "Offline routes in Flutter",
+      "description": "Cache route data and handle offline state in Flutter.",
+      "source": "https://example.org/offline",
+      "credit": "Sample Writer",
+      "creator": "sample-writer",
+      "stores": [],
+      "video": ""
+    }
+  }
+]
