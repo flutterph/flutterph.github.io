@@ -19,7 +19,11 @@ Use `[content] [type] Action Name`. For example: **[content] [app] Add Sample Tr
 
 Use **Add**, **Update** or **Remove** to match the diff. The label workflow adds `directory`, the type and one of `directory:add`, `directory:update` or `directory:remove`. Contributors do not need label permissions.
 
-Keep the directory section of the default PR form or copy the [directory template](../.github/PULL_REQUEST_TEMPLATE/directory.md). Fill in the fields on the same lines. Link public proof with a full HTTPS URL and check both boxes. For removal, provide proof of ownership or authority to request removal.
+Keep the directory section of the default PR form or copy the [directory template](../.github/PULL_REQUEST_TEMPLATE/directory.md). Fill in the fields on the same lines. Link public proof with a full HTTPS URL and check the first three boxes. For removal, provide proof of ownership or authority to request removal.
+
+The fourth box is optional. Check it to let Flutter PH feature the work and its media on social media, in newsletters and at community events with creator credit. Leaving it unchecked does not affect eligibility.
+
+The choice is public PR metadata only. GitHub sets `consent:promotional` for an explicit opt-in or `consent:directory-only` otherwise. Removal PRs never grant permission to promote. The website and listing JSON contain no consent field. Before sharing, verify permission on the latest merged listing PR.
 
 CI checks the title, proof field and confirmations when you open or edit the PR. Fix feedback on the same branch. Reviewers decide whether the evidence supports the claim.
 
@@ -74,7 +78,7 @@ Apps can include up to eight stores. The form supports Google Play, Apple App St
 - Request changes on the PR for fixes. The author updates the same branch. Close the PR to reject it. Approve and merge to publish. Approval alone does not change the site.
 - A push to `main` starts the Pages workflow. It checks the directory again and exports the site without preview samples. A failed build leaves the previous site live.
 
-The label workflow uses only file metadata from GitHub. It creates missing directory labels with the repository token after the workflow lands on the default branch. It never checks out the contributor branch. Keep write permissions confined to the labeling job. Review status lives in GitHub reviews and the merge or close decision.
+The label workflow reads file metadata and the submission agreement from GitHub. It creates missing directory labels with the repository token after the workflow lands on the default branch. It never checks out the contributor branch. Keep write permissions confined to the labeling job. Review status lives in GitHub reviews and the merge or close decision.
 
 **Maintainer setup:** Protect `main` on GitHub. Require a pull request, a code owner review and the `check` status before merging. Dismiss stale approvals after new commits. Confirm the organizers in [CODEOWNERS](../.github/CODEOWNERS) have write access. See [GitHub's branch protection guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 

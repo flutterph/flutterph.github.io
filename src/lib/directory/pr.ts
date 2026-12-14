@@ -30,10 +30,17 @@ export function validateReview(prefix: string, title: string, body: string) {
     [/^- Contributor and role: +\S/m, "Name the contributor and their role."],
     [/^- Public proof: +https:\/\/[^\s/]+\.[^\s/]+/m, "Link to public proof using HTTPS."],
     [/^- What changed and why: +\S/m, "Describe the requested change."],
-    [/^- \[x\] I have permission to submit this change\./im, "Confirm permission to submit."],
     [
-      /^- \[x\] The file and this PR contain public information only\./im,
-      "Confirm that all information is public.",
+      /^- \[x\] This submission is built with, supports, or contributes to Flutter or Dart and includes Filipino contributions\. *$/im,
+      "Confirm the Flutter or Dart connection and Filipino contribution.",
+    ],
+    [
+      /^- \[x\] I own this work or have permission to submit it, including its associated media\. *$/im,
+      "Confirm ownership or permission, including media.",
+    ],
+    [
+      /^- \[x\] I confirm that the information is accurate, publicly accessible, and complies with the submission guidelines\. *$/im,
+      "Confirm accuracy, public access and agreement with the guidelines.",
     ],
   ] as const;
   const failures = required

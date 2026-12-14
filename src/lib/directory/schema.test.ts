@@ -35,6 +35,7 @@ describe("directory publication checks", () => {
       { uid: "owner" },
       { status: "approved" },
       { consent: true },
+      { consent: "promotional" },
     ]) {
       expect(listing.safeParse({ ...app, ...extra }).success).toBe(false);
     }

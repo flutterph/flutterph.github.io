@@ -15,6 +15,22 @@ describe("directory pull requests", () => {
     expect(readFileSync(".github/PULL_REQUEST_TEMPLATE.md", "utf8")).toContain(template.trim());
     expect(() => validateReview(prefix, title, complete)).not.toThrow();
   });
+  it("allows an unchecked or omitted promotional opt-in", () => {
+    const noPromotion = complete.replace("[x] **(Optional)**", "[ ] **(Optional)**");
+    expect(noPromotion).not.toBe(complete);
+    expect(() => validateReview(prefix, title, noPromotion)).not.toThrow();
+    expect(() =>
+      validateReview(prefix, title, noPromotion.replace(/^- .*Optional.*$/m, "")),
+    ).not.toThrow();
+  });
+  it("requires each of the three confirmations even when promotion is checked", () => {
+    const boxes = [...complete.matchAll(/^- \[x\] /gm)];
+    expect(boxes).toHaveLength(4);
+    for (const { index } of boxes.slice(0, 3)) {
+      const missing = complete.slice(0, index) + complete.slice(index).replace("[x]", "[ ]");
+      expect(() => validateReview(prefix, title, missing)).toThrow("template");
+    }
+  });
   it.each([
     ["A", "apps", "app", "Add"],
     ["M", "packages", "package", "Update"],
