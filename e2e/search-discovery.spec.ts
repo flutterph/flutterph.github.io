@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { allEvents } from "../.content-collections/generated/index.js";
 import { formatEventRange } from "../src/lib/dates";
+import { readDirectory } from "../src/lib/directory/read-directory";
 import { site, social } from "../src/lib/site";
 
 const home = new URL("/", site.url).href;
@@ -27,7 +28,14 @@ test("robots and sitemap expose the homepage and published event details", async
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
   const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), ([, url]) => url);
-  const published = [home, ...events.map((event) => new URL(eventPath(event.slug), home).href)];
+  const published = [
+    home,
+    new URL("/made", home).href,
+    ...readDirectory().map(
+      ({ listing, slug }) => new URL("/made/" + listing.category + "/" + slug, home).href,
+    ),
+    ...events.map((event) => new URL(eventPath(event.slug), home).href),
+  ];
   expect(urls.toSorted()).toEqual(published.toSorted());
 });
 

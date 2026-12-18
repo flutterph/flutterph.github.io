@@ -2,6 +2,8 @@
 
 Thanks for helping. Most changes are content: an event, a talk, a fix to some text. You can do those in your browser without installing anything.
 
+For **apps, packages, developer profiles and learning resources**, [prepare a directory listing](docs/directory.md). Submit one JSON file using the [directory PR template](.github/PULL_REQUEST_TEMPLATE/directory.md). Use a title like `[content] [app] Add Sample Transit`. GitHub applies the type and action labels.
+
 ## The 5-minute way (no coding needed)
 
 1. Open the file you want to change on GitHub, or the folder you want to add to (see the table below).

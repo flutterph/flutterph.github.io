@@ -2,7 +2,11 @@ name: CI
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   check:
@@ -10,11 +14,18 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
+      - name: Validate directory listings
+        env:
+          DIRECTORY_PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: pnpm directory:check
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: pnpm check
       - uses: actions/upload-artifact@v4

@@ -18,6 +18,7 @@ const config = [
   {
     ignores: [
       ".next/**",
+      ".local/**",
       "out/**",
       ".content-collections/**",
       "node_modules/**",
