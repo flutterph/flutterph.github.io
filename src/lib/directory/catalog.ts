@@ -10,7 +10,7 @@ function examples(): Entry[] {
   return snapshot.parse(data).map((entry) => ({ ...entry, sample: true }));
 }
 
-export function directory(): Entry[] {
+function loadDirectory(): Entry[] {
   const entries = readDirectory();
   if (!showSamples()) return entries;
   const samples = examples().filter(
@@ -18,4 +18,13 @@ export function directory(): Entry[] {
       !entries.some((e) => e.listing.category === listing.category && e.slug === slug),
   );
   return [...entries, ...samples];
+}
+
+let buildEntries: Entry[] | undefined;
+
+export function directory(): Entry[] {
+  if (process.env.NODE_ENV !== "production") return loadDirectory();
+  buildEntries ??= loadDirectory();
+  // Pages sort their own copy without changing the order for other pages.
+  return [...buildEntries];
 }
